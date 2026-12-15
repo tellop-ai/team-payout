@@ -1,0 +1,62 @@
+// The shape of what this app stores.
+//
+// This file is the agent's editing surface: a change
+// to how the app keeps information is a change *here*, and Tellop's data-change
+// pipeline turns it into a reviewed, rehearsed step in `prisma/migrations/`.
+// Nothing edits those step files by hand - they are what has already been applied.
+//
+// The stored names are the ones this template has always used (`people`, `notes`,
+// `owner_id`, ...), kept through `@map`/`@@map` rather than renamed, so an app
+// created before this change reads its own saved information unchanged.
+//
+// There is deliberately no `url` here. Version 7 takes the location from the
+// config file beside it, and Tellop supplies that location per operation rather
+// than trusting whatever a project file happens to say.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../lib/data/generated"
+  moduleFormat = "esm"
+  runtime      = "nodejs"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Person {
+  id       String  @id
+  name     String
+  isSample Boolean @default(false) @map("is_sample")
+  notes    Note[]
+
+  @@map("people")
+}
+
+model Note {
+  id        Int    @id @default(autoincrement())
+  ownerId   String @map("owner_id")
+  body      String
+  createdAt String @map("created_at")
+  owner     Person @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, id], map: "notes_by_owner")
+  @@map("notes")
+}
+
+// Team Payout: the people one payment step pays. The list is private: online, a
+// Member or a Viewer reads only the people they added. Every read, change and
+// removal names its owner.
+
+/// tellop: private
+model TeamMember {
+  id            String @id
+  ownerId       String @map("owner_id") // the person who keeps this list, as the host names them
+  name          String // the person's name: 1 to 60 characters
+  walletAddress String @map("wallet_address") // a Stellar wallet address: G and 55 more characters
+  amountStroops String @map("amount_stroops") // what one payout pays this person, in digits: 10,000,000 make 1 test XLM
+  createdAt     String @map("created_at") // when the person was added: the list's order
+
+  @@index([ownerId, createdAt], map: "team_members_by_owner")
+  @@map("team_members")
+}

@@ -1,0 +1,19 @@
+{
+  "record": "tellop-app-words",
+  "version": 1,
+  "keys": [],
+  "records": [
+    {
+      "name": "team_members",
+      "label": { "tr": "Ekip listesi", "en": "Team list" },
+      "fields": [
+        { "name": "id", "label": { "tr": "Kimlik", "en": "Identifier" } },
+        { "name": "owner_id", "label": { "tr": "Listenin sahibi", "en": "List owner" } },
+        { "name": "name", "label": { "tr": "Ad", "en": "Name" } },
+        { "name": "wallet_address", "label": { "tr": "Cüzdan adresi", "en": "Wallet address" } },
+        { "name": "amount_stroops", "label": { "tr": "Tutar", "en": "Amount" } },
+        { "name": "created_at", "label": { "tr": "Eklenme zamanı", "en": "Time added" } }
+      ]
+    }
+  ]
+}

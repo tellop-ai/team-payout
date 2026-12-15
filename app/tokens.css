@@ -1,0 +1,92 @@
+/*
+ * The chosen look, written by Tellop when the look-and-feel step was approved.
+ *
+ * This store app ships its own: a payday run sheet. Cool paper, a white sheet,
+ * graphite ink, near-black buttons with white words, and ONE highlighter
+ * (chartreuse, with dark words on it) for what matters. 6px corners, hairline
+ * rules and a shadow that is only a hairline.
+ *
+ * Whole-file: Tellop rewrites this file rather than editing parts of it, so
+ * anything added here is replaced the next time the look changes. Everything
+ * else reads these names - see app/globals.css.
+ *
+ * The app is light. The .dark set below is the same theme's dark half, kept
+ * for later: nothing here or in the app turns it on, and nothing should be
+ * added that does. In it the highlighter turns over: a deep olive band with
+ * pale chartreuse words, and the bright chartreuse stays as the mark --chart-1.
+ */
+
+:root {
+  color-scheme: light;
+  --background: #f3f5f4;
+  --foreground: #191c1b;
+  --card: #ffffff;
+  --card-foreground: #191c1b;
+  --popover: #ffffff;
+  --popover-foreground: #191c1b;
+  --primary: #121413;
+  --primary-foreground: #ffffff;
+  --secondary: #e7eae8;
+  --secondary-foreground: #191c1b;
+  --muted: #eceeed;
+  --muted-foreground: #555b58;
+  --accent: #d9f24f;
+  --accent-foreground: #1b2200;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #d6dad8;
+  --input: #858d89;
+  --ring: #191c1b;
+  --chart-1: #5f7d00;
+  --chart-2: #2b302e;
+  --chart-3: #6f7773;
+  --chart-4: #848c88;
+  --chart-5: #3f5200;
+  --sidebar: #f3f5f4;
+  --sidebar-foreground: #191c1b;
+  --sidebar-primary: #121413;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e7eae8;
+  --sidebar-accent-foreground: #191c1b;
+  --sidebar-border: #d6dad8;
+  --sidebar-ring: #191c1b;
+  --radius: 6px;
+  --shadow: 0 1px 0 #d6dad8;
+}
+
+.dark {
+  --background: #101312;
+  --foreground: #eef1ef;
+  --card: #171b19;
+  --card-foreground: #eef1ef;
+  --popover: #1c211f;
+  --popover-foreground: #eef1ef;
+  --primary: #f1f4f2;
+  --primary-foreground: #101312;
+  --secondary: #232927;
+  --secondary-foreground: #eef1ef;
+  --muted: #1e2422;
+  --muted-foreground: #a3aba7;
+  --accent: #2f3d05;
+  --accent-foreground: #e4f887;
+  --destructive: #ff8a80;
+  --destructive-foreground: #2b0b08;
+  --border: #2b322f;
+  --input: #5e6863;
+  --ring: #eef1ef;
+  --chart-1: #cdea45;
+  --chart-2: #dfe4e1;
+  --chart-3: #98a09c;
+  --chart-4: #6c7571;
+  --chart-5: #94b51a;
+  --sidebar: #171b19;
+  --sidebar-foreground: #eef1ef;
+  --sidebar-primary: #f1f4f2;
+  --sidebar-primary-foreground: #101312;
+  --sidebar-accent: #232927;
+  --sidebar-accent-foreground: #eef1ef;
+  --sidebar-border: #2b322f;
+  --sidebar-ring: #eef1ef;
+  --radius: 6px;
+  --shadow: 0 1px 0 #070908;
+}
